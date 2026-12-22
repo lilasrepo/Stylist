@@ -19,32 +19,32 @@ public unsafe class MainWindow : ConfigWindow
     public override void Draw()
     {
         ImGuiEx.EzTabBar("Default",
-            ("Settings", DrawSettings, null, true),
+            (TcLoc.L("Settings"), DrawSettings, null, true),
             InternalLog.ImGuiTab(),
-            ("Debug", TabDebug.Draw, ImGuiColors.DalamudGrey3, true)
+            (TcLoc.L("Debug"), TabDebug.Draw, ImGuiColors.DalamudGrey3, true)
             );
     }
 
     void DrawSettings()
     {
-        ImGui.Checkbox($"Consider gear from inventory", ref C.UseInventory);
+        ImGui.Checkbox(TcLoc.L($"Consider gear from inventory"), ref C.UseInventory);
         if(C.UseInventory)
         {
-            ImGui.Checkbox("Move replaced items from armory chest to regular inventory", ref C.UnmoveItems);
+            ImGui.Checkbox(TcLoc.L("Move replaced items from armory chest to regular inventory"), ref C.UnmoveItems);
         }
-        ImGui.Checkbox($"Re-equip current gearset if it was updated", ref C.Reequip);
-        if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Search, "Check For Suggestions"))
+        ImGui.Checkbox(TcLoc.L($"Re-equip current gearset if it was updated"), ref C.Reequip);
+        if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Search, TcLoc.L("Check For Suggestions")))
         {
             P.CheckForSuggestions(true);
         }
-        if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Bell, "Configure Notification Zones"))
+        if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Bell, TcLoc.L("Configure Notification Zones")))
         {
             new TerritorySelector(C.NotifyTerr, (sel, x) =>
             {
                 C.NotifyTerr = x;
             });
         }
-        if(ImGui.CollapsingHeader("Blacklisted Gearsets"))
+        if(ImGui.CollapsingHeader(TcLoc.L("Blacklisted Gearsets")))
         {
             if(Player.CID != 0)
             {

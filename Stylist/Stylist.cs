@@ -20,7 +20,7 @@ public unsafe class Stylist : IDalamudPlugin
     public TaskManager TaskManager;
     public List<DalamudLinkPayload> Links = [];
     public Stylist(IDalamudPluginInterface pi)
-    {
+    { TcMenu.Init(pi);
         P = this;
         ECommonsMain.Init(pi, this);
         new TickScheduler(() =>
@@ -37,7 +37,7 @@ public unsafe class Stylist : IDalamudPlugin
         });
     }
 
-    private void OnTerritoryChanged(uint t)
+    private void OnTerritoryChanged(ushort t)
     {
         if(C.NotifyTerr.Contains(t))
         {
@@ -64,7 +64,7 @@ public unsafe class Stylist : IDalamudPlugin
         {
             var str = new SeStringBuilder()
                 .AddUiForeground(42)
-                .AddText("[Stylist] The following gearsets can be updated: ");
+                .AddText(TcLoc.T("[Stylist] The following gearsets can be updated: "));
             for(int i = 0; i < candidates.Count; i++)
             {
                 str = str.Append(candidates[i]);
@@ -77,7 +77,7 @@ public unsafe class Stylist : IDalamudPlugin
                     str = str.AddText(". ");
                 }
             }
-            str = str.Add(Links[100]).AddText("Update all.").Add(RawPayload.LinkTerminator).AddUiForegroundOff();
+            str = str.Add(Links[100]).AddText(TcLoc.T("Update all.")).Add(RawPayload.LinkTerminator).AddUiForegroundOff();
             Svc.Chat.Print(new()
             {
                 Message = str.Build()
@@ -87,7 +87,7 @@ public unsafe class Stylist : IDalamudPlugin
         {
             Svc.Chat.Print(new()
             {
-                Message = new SeStringBuilder().AddUiForeground("[Stylist] All gearsets are up to date.", 42).Build()
+                Message = new SeStringBuilder().AddUiForeground(TcLoc.T("[Stylist] All gearsets are up to date."), 42).Build()
             });
         }
     }
@@ -141,7 +141,7 @@ public unsafe class Stylist : IDalamudPlugin
         }
         if(upd != 0)
         {
-            DuoLog.Information($"Updated {upd} gearsets");
+            DuoLog.Information(TcLoc.T($"Updated {upd} gearsets"));
         }
     }
 
@@ -151,7 +151,7 @@ public unsafe class Stylist : IDalamudPlugin
         if(index == 100)
         {
             var ret = UpdateGearsets(x => true);
-            DuoLog.Information($"Updated {ret} gearsets");
+            DuoLog.Information(TcLoc.T($"Updated {ret} gearsets"));
         }
         else
         {
@@ -161,7 +161,7 @@ public unsafe class Stylist : IDalamudPlugin
             {
                 Utils.UpdateGearsetIfNeeded((int)index, C.UseInventory);
             }
-            DuoLog.Information($"Updated {entry.NameString}");
+            DuoLog.Information(TcLoc.T($"Updated {entry.NameString}"));
         }
     }
 

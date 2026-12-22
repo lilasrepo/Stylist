@@ -1,0 +1,50 @@
+{
+  "_config": {
+    "project": "Stylist",
+    "pi_expr": "global::ECommons.DalamudServices.Svc.PluginInterface",
+    "exclude": [
+      "Gui/TabDebug.cs"
+    ],
+    "extra_calls": {
+      ".AddText": {
+        "args": [
+          0
+        ],
+        "kind": "T"
+      },
+      ".AddUiForeground": {
+        "args": [
+          0
+        ],
+        "kind": "T"
+      },
+      "DuoLog.Information": {
+        "args": [
+          0
+        ],
+        "kind": "T"
+      },
+      "ImGuiEx.IconButtonWithText": {
+        "args": [
+          1
+        ],
+        "kind": "L"
+      }
+    }
+  },
+  "strings": {
+    "Settings": "設定",
+    "Debug": "除錯",
+    "Consider gear from inventory": "也檢查物品欄中的裝備",
+    "Move replaced items from armory chest to regular inventory": "將換下的裝備從兵裝庫移到物品欄",
+    "Re-equip current gearset if it was updated": "目前的套裝更新後，重新換上該套裝",
+    "Blacklisted Gearsets": "排除的套裝",
+    "[Stylist] The following gearsets can be updated: ": "[Stylist] 下列套裝可以更新：",
+    "Update all.": "全部更新。",
+    "[Stylist] All gearsets are up to date.": "[Stylist] 所有套裝都已是最佳裝備。",
+    "Updated {0} gearsets": "已更新 {0} 個套裝",
+    "Updated {0}": "已更新 {0}",
+    "Check For Suggestions": "檢查可更新的套裝",
+    "Configure Notification Zones": "設定通知區域"
+  }
+}

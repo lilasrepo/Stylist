@@ -1,0 +1,16 @@
+{
+  "project": "Stylist",
+  "hook": {
+    "file": "Stylist/Stylist.cs",
+    "after": "public Stylist(IDalamudPluginInterface pi)\n    {",
+    "expr": "pi"
+  },
+  "Punchline": {
+    "en": "Gear manager",
+    "zh": "裝備管理工具"
+  },
+  "Description": {
+    "en": "Gear manager that will watch your gearset for possible upgrades and upgrade them via single command.",
+    "zh": "裝備管理工具，會檢查你的套裝有沒有可升級的裝備，並以一個指令完成升級。"
+  }
+}
