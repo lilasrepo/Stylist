@@ -1,41 +1,49 @@
-﻿# Stylist
-Gear manager for FFXIV
-## Become a Supporter!
-If you like Stylist, please consider becoming a supporter on Patreon or via other means! This will help me to continue updating Stylist and work on new plugins and features and you will receive benefits such as early progress updates, priority support, prioritized feature requests, early testing builds and private tools. 
-- [Subscribe on Patreon (Starts from $1)](https://subscribe.nightmarexiv.org/) - eligible for Discord role
-- [Donate Litecoin, Bitcoin, Tether or other crypto](https://crypto.nightmarexiv.org/) - eligible for Discord role
-- [One-time donation on Ko-Fi](https://donate.nightmarexiv.org/)
+# Stylist（繁中服移植版）
 
-### Also:
-- [Explore other plugins I maintain or contributed to](https://explore.nightmarexiv.org/)
-- [Join NightmareXIV Discord server to receive fast support and pings about plugin updates](https://discord.gg/BeeRFKDJD3)
-## Key features
-- Automatically update all existing gearsets with best items on command
-- Can equip from inventory
-- Can notify you about possible upgrades upon entering specific zones
-## This plugin is feature complete
-- This plugin has all major features implemented and there are no plans to add new ones;
-- Existing features are still open for improvement;
-- Any bugs will be fixed and plugin will be updated and maintained;
-- New features can still be implemented via direct commission request or through patron votes during feature campaigns.
+檢查套裝有沒有可以升級的裝備，並以一個指令完成更新。它會直接修改你的套裝。
 
-This state is not permanent and can be changed in future. Feel free to still leave your feature request!
-## Installation
-1. Install [FFXIVQuickLauncher](https://github.com/goatcorp/FFXIVQuickLauncher?tab=readme-ov-file#xivlauncher-----) and enable Dalamud in it's settings. You have to run the game through FFXIVQuickLauncher in order for any of these plugins to work.
-2. Open Dalamud settings by typing `/xlsettings` in game chat.
-3. Go to "Experimental" tab.
-4. Find "Custom Plugin Repositories" section, agree with listed terms if needed and paste the following link into text input field: `https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json`
-5. Click "Save" button.
+這是 [NightmareXIV/Stylist](https://github.com/NightmareXIV/Stylist) 的非官方移植版，供繁體中文版 FFXIV 使用。所有插件的安裝方式和說明請看[插件總覽](https://github.com/lilasrepo/DalamudPlugins#readme)。
 
-You should now have NightmareXIV plugins available in your plugin installer. <br>
-Open plugin installer by typing `/xlplugins` in game chat, go to "Available plugins" section and search for a plugin you would like to install.
+## 功能
 
-![image](https://github.com/NightmareXIV/MyDalamudPlugins/blob/main/meta/install/installer.png?raw=true)
+- 一次更新全部套裝，或只更新某一類職業
+- 可以使用背包裡的裝備
+- 進入特定區域時提醒可以升級
 
-## Support
-Join NightmareXIV Discord server to receive support for this plugin: https://discord.gg/m8NRt4X8Gf
-[![](https://dcbadge.vercel.app/api/server/m8NRt4X8Gf)](https://discord.gg/m8NRt4X8Gf)
+## 安裝
 
-The server operates on a ticket-based system. Please create a ticket and describe your issue.
-Additionally, you may create an issue in the repository. Reply time for tickets may be significantly longer than on Discord, however, the issue does not have any risks to be lost.
-(Basically, if you want to report a critical bug or receive help, prefer Discord, if you want to suggest feature or report non-critical bug, prefer Github)
+1. 在遊戲內輸入 `/xlsettings`，切到「實驗性功能」分頁。
+2. 在「自訂插件存放庫」貼上下面的網址，按 **+**，再儲存。
+
+   ```
+   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
+   ```
+
+3. 輸入 `/xlplugins`，搜尋 **Stylist** 並安裝。
+
+## 使用方式
+
+輸入 `/stylist` 開啟設定，確認後用 `/stylist all` 更新全部套裝。
+
+| 指令 | 說明 |
+|---|---|
+| `/stylist` | 開啟設定 |
+| `/stylist all` | 更新全部套裝 |
+| `/stylist tank` | 只更新坦克（另有 `healer`、`dps`、`melee`、`ranged`、`magic`） |
+| `/stylist crafter` | 只更新製作職業 |
+| `/stylist gatherer` | 只更新採集職業 |
+
+## 問題回報
+
+請到 [DalamudPlugins 的 Issues](https://github.com/lilasrepo/DalamudPlugins/issues) 回報，**不要回報給原作者**。
+
+## 原作者與授權
+
+- 原作者：NightmareXIV
+- 原始 repo：[NightmareXIV/Stylist](https://github.com/NightmareXIV/Stylist)
+- 授權依原始 repo 為準，著作權屬於原作者。
+- 使用第三方插件可能違反遊戲規範，請自行評估並承擔風險。
+
+---
+
+**English**: Unofficial port of [NightmareXIV/Stylist](https://github.com/NightmareXIV/Stylist) for the Traditional Chinese FFXIV client. All original work belongs to its authors. Please report problems with this port [here](https://github.com/lilasrepo/DalamudPlugins/issues), not to the original authors.
